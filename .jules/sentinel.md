@@ -1,0 +1,4 @@
+## 2024-11-20 - [Fix CSRF in GitHub App Setup]
+**Vulnerability:** CSRF vulnerability in GitHub App setup flow where `state` was not validated during OAuth return.
+**Learning:** OAuth integrations must generate, set (as an HttpOnly cookie), and validate a `state` parameter on the server side to protect against CSRF attacks, specifically when handling external callbacks like `setup_action=install`. Next.js API routes are the standard approach for this flow.
+**Prevention:** Always implement `state` validation for any OAuth or external setup flow. Do not initiate external setup redirects directly from client components or purely via frontend links. Use an initiation API endpoint to establish the secure session/state.
