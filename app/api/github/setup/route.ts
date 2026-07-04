@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { users } from '@/lib/schema';
 import { eq } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 
 export async function GET(req: Request) {
   const { userId } = await auth();
@@ -13,6 +14,19 @@ export async function GET(req: Request) {
 
   const url = new URL(req.url);
   const installationId = url.searchParams.get('installation_id');
+  const state = url.searchParams.get('state');
+
+  // Verify CSRF state
+  const cookieStore = await cookies();
+  const savedState = cookieStore.get('github_install_state')?.value;
+
+  if (!state || !savedState || state !== savedState) {
+    console.error('CSRF validation failed for GitHub App installation');
+    return NextResponse.json({ error: 'Invalid state parameter' }, { status: 403 });
+  }
+
+  // Clear the cookie after validation
+  cookieStore.delete('github_install_state');
 
   if (installationId) {
     try {

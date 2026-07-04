@@ -1,0 +1,4 @@
+## 2024-07-04 - Fix CSRF vulnerability in GitHub App installation flow
+**Vulnerability:** The OAuth flow for installing the GitHub App was missing the `state` parameter validation. An attacker could potentially initiate an installation on behalf of a victim, leading to CSRF or IDOR if the attacker's `installation_id` gets linked to the victim's account.
+**Learning:** External integrations relying on redirects and callbacks need a mechanism to correlate the callback request to an action explicitly initiated by the user. Next.js APIs processing such callbacks must validate a server-side state.
+**Prevention:** Always use a state token, stored securely (e.g., in an `HttpOnly` cookie), and validate it upon the callback to ensure the request wasn't forged or initiated via a malicious link. External link creations leading to setup or authentication endpoints should be wrapped in server-side generated secure flows.
