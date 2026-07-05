@@ -166,10 +166,10 @@ export function HighlightManager({ fileId, containerRef }: HighlightSelectionPro
         transform: 'translateX(-50%)' 
       }}
     >
-      <button onClick={() => handleAddHighlight('yellow')} className="w-6 h-6 rounded-full bg-yellow-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('green')} className="w-6 h-6 rounded-full bg-green-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('blue')} className="w-6 h-6 rounded-full bg-blue-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('red')} className="w-6 h-6 rounded-full bg-red-300 hover:scale-110 transition-transform" />
+      <button onClick={() => handleAddHighlight('yellow')} aria-label="Highlight in yellow" title="Highlight in yellow" className="w-6 h-6 rounded-full bg-yellow-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
+      <button onClick={() => handleAddHighlight('green')} aria-label="Highlight in green" title="Highlight in green" className="w-6 h-6 rounded-full bg-green-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
+      <button onClick={() => handleAddHighlight('blue')} aria-label="Highlight in blue" title="Highlight in blue" className="w-6 h-6 rounded-full bg-blue-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
+      <button onClick={() => handleAddHighlight('red')} aria-label="Highlight in red" title="Highlight in red" className="w-6 h-6 rounded-full bg-red-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" />
     </div>
   );
 }
