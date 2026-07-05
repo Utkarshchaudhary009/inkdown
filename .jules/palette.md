@@ -1,0 +1,3 @@
+## 2024-03-27 - Missing ARIA Labels and Focus Styles on Icon-Only Buttons
+**Learning:** A recurring accessibility gap in the codebase is that custom interactive elements like icon-only buttons (e.g. in `HighlightManager.tsx`, `SearchOverlay.tsx`, `TTSController.tsx`) often lack `aria-label`, `title`, and explicit focus styles (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`). This makes keyboard navigation difficult and screen readers unable to convey the purpose of the buttons.
+**Action:** When working on components, always ensure custom interactive elements like icon-only buttons include `aria-label`, `title`, and explicit Shadcn UI focus styles.
