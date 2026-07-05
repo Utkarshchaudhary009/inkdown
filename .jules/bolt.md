@@ -1,0 +1,3 @@
+## 2025-01-31 - [Extract Static Configurations from Render Paths]
+**Learning:** In list rendering components like Virtuoso with heavy children (e.g. Streamdown markdown renderer), defining configuration objects (like component mappings) inside the render prop creates new object identities on every scroll/render, causing massive DOM remount overhead and degraded performance.
+**Action:** Always define component mappings (like custom renderers) at the file scope (completely outside the component function body) to maintain stable component identities and avoid massive DOM remount overhead on every render.
