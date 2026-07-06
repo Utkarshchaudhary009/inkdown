@@ -159,6 +159,8 @@ export function HighlightManager({ fileId, containerRef }: HighlightSelectionPro
 
   return (
     <div 
+      role="toolbar"
+      aria-label="Highlight colors"
       className="absolute z-50 flex items-center space-x-2 bg-popover border shadow-lg rounded-md p-2"
       style={{ 
         top: `${toolbarPos.top}px`, 
@@ -166,10 +168,30 @@ export function HighlightManager({ fileId, containerRef }: HighlightSelectionPro
         transform: 'translateX(-50%)' 
       }}
     >
-      <button onClick={() => handleAddHighlight('yellow')} className="w-6 h-6 rounded-full bg-yellow-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('green')} className="w-6 h-6 rounded-full bg-green-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('blue')} className="w-6 h-6 rounded-full bg-blue-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('red')} className="w-6 h-6 rounded-full bg-red-300 hover:scale-110 transition-transform" />
+      <button
+        onClick={() => handleAddHighlight('yellow')}
+        className="w-6 h-6 rounded-full bg-yellow-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-transform"
+        aria-label="Yellow highlight"
+        title="Yellow highlight"
+      />
+      <button
+        onClick={() => handleAddHighlight('green')}
+        className="w-6 h-6 rounded-full bg-green-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-transform"
+        aria-label="Green highlight"
+        title="Green highlight"
+      />
+      <button
+        onClick={() => handleAddHighlight('blue')}
+        className="w-6 h-6 rounded-full bg-blue-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-transform"
+        aria-label="Blue highlight"
+        title="Blue highlight"
+      />
+      <button
+        onClick={() => handleAddHighlight('red')}
+        className="w-6 h-6 rounded-full bg-red-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-transform"
+        aria-label="Red highlight"
+        title="Red highlight"
+      />
     </div>
   );
 }

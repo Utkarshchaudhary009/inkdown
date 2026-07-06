@@ -1,0 +1,3 @@
+## 2024-07-06 - [Missing Keyboard Navigation in Custom Toolbars]
+**Learning:** [A recurring pattern exists where custom toolbars, like the highlight color selector, use icon-only buttons without `aria-label` or focus styles (`focus-visible`). This renders the toolbars completely inaccessible to screen readers and keyboard navigators.]
+**Action:** [Always ensure that icon-only buttons have descriptive `aria-label` and `title` attributes. When grouping these buttons, wrap them in a container with `role="toolbar"` and an `aria-label`. Apply explicit Shadcn UI focus styles (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`).]
