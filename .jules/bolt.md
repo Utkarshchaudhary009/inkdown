@@ -1,0 +1,3 @@
+## 2024-07-06 - Stable component identities in virtualized lists
+**Learning:** Defining inline component renderers (like the `components` map for Streamdown) inside a `Virtuoso` `itemContent` block causes the identities to change on every scroll render. This forces React to unmount and remount every DOM node, destroying state and tanking performance, especially in heavy markdown documents.
+**Action:** Always define component mappings (like custom renderers) at the file scope (completely outside the component function body) when working with libraries like Virtuoso or Streamdown to maintain stable component identities.
