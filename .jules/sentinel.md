@@ -1,0 +1,4 @@
+## 2024-07-07 - [Preventing CSRF in GitHub App Setup]
+**Vulnerability:** The `/api/github/setup` endpoint directly accepted `installation_id` from the URL to link a GitHub App installation to the user's account without state validation, enabling CSRF attacks where an attacker could force a victim to link their account to the attacker's GitHub app installation.
+**Learning:** The GitHub App installation flow requires manual state validation. We must explicitly append a secure `state` to the GitHub setup URL and validate it on the return URL against an HttpOnly cookie to prove the user who initiated the flow is the one completing it.
+**Prevention:** Always implement state validation (using a cryptographically secure token stored in an HttpOnly cookie) for any OAuth or app installation redirect flows before linking external resources to a user account.
