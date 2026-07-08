@@ -165,11 +165,33 @@ export function HighlightManager({ fileId, containerRef }: HighlightSelectionPro
         left: `${toolbarPos.left}px`,
         transform: 'translateX(-50%)' 
       }}
+      role="toolbar"
+      aria-label="Highlight colors"
     >
-      <button onClick={() => handleAddHighlight('yellow')} className="w-6 h-6 rounded-full bg-yellow-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('green')} className="w-6 h-6 rounded-full bg-green-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('blue')} className="w-6 h-6 rounded-full bg-blue-300 hover:scale-110 transition-transform" />
-      <button onClick={() => handleAddHighlight('red')} className="w-6 h-6 rounded-full bg-red-300 hover:scale-110 transition-transform" />
+      <button
+        onClick={() => handleAddHighlight('yellow')}
+        className="w-6 h-6 rounded-full bg-yellow-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        aria-label="Highlight in yellow"
+        title="Highlight in yellow"
+      />
+      <button
+        onClick={() => handleAddHighlight('green')}
+        className="w-6 h-6 rounded-full bg-green-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        aria-label="Highlight in green"
+        title="Highlight in green"
+      />
+      <button
+        onClick={() => handleAddHighlight('blue')}
+        className="w-6 h-6 rounded-full bg-blue-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        aria-label="Highlight in blue"
+        title="Highlight in blue"
+      />
+      <button
+        onClick={() => handleAddHighlight('red')}
+        className="w-6 h-6 rounded-full bg-red-300 hover:scale-110 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        aria-label="Highlight in red"
+        title="Highlight in red"
+      />
     </div>
   );
 }

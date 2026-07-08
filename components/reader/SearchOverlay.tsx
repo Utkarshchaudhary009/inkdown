@@ -165,18 +165,38 @@ export function SearchOverlay({ containerSelector = '.markdown-container' }: Sea
         className="flex-1 bg-transparent border-none outline-none text-sm text-foreground placeholder:text-muted-foreground"
       />
       {query && (
-        <span className="text-xs text-muted-foreground shrink-0 tabular-nums">
+        <span
+          className="text-xs text-muted-foreground shrink-0 tabular-nums"
+          aria-live="polite"
+        >
           {matchCount > 0 ? `${currentIndex}/${matchCount}` : '0/0'}
         </span>
       )}
-      <div className="flex items-center gap-1 border-l border-border pl-2 shrink-0">
-        <button onClick={handlePrev} disabled={matchCount === 0} className="p-1.5 rounded-full text-muted-foreground hover:bg-secondary disabled:opacity-50 transition-colors">
+      <div className="flex items-center gap-1 border-l border-border pl-2 shrink-0" role="toolbar" aria-label="Search controls">
+        <button
+          onClick={handlePrev}
+          disabled={matchCount === 0}
+          className="p-1.5 rounded-full text-muted-foreground hover:bg-secondary disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label="Previous match"
+          title="Previous match"
+        >
           <ChevronUp className="h-4 w-4" />
         </button>
-        <button onClick={handleNext} disabled={matchCount === 0} className="p-1.5 rounded-full text-muted-foreground hover:bg-secondary disabled:opacity-50 transition-colors">
+        <button
+          onClick={handleNext}
+          disabled={matchCount === 0}
+          className="p-1.5 rounded-full text-muted-foreground hover:bg-secondary disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label="Next match"
+          title="Next match"
+        >
           <ChevronDown className="h-4 w-4" />
         </button>
-        <button onClick={() => { setIsOpen(false); clearHighlights(); }} className="p-1.5 rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive ml-1 transition-colors">
+        <button
+          onClick={() => { setIsOpen(false); clearHighlights(); }}
+          className="p-1.5 rounded-full text-muted-foreground hover:bg-destructive/10 hover:text-destructive ml-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-label="Close search"
+          title="Close search"
+        >
           <X className="h-4 w-4" />
         </button>
       </div>
