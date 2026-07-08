@@ -1,0 +1,3 @@
+## 2024-03-24 - Stable Component Maps for Virtualized Lists
+**Learning:** In Next.js/React applications utilizing virtualization libraries (like Virtuoso) coupled with highly dynamic component renderers (like Streamdown for Markdown), passing a newly instantiated object mapping (e.g., `components={{ h1: ... }}`) via the render prop creates massive DOM remount overhead and thrashing, as component identities change on every re-render.
+**Action:** Always extract component mappings to stable file-scope constants when possible, especially when injected into virtualized list rendering loops, to preserve component identities and drastically reduce render load.
